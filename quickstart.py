@@ -78,5 +78,30 @@ def retrieve_events():
     print(f"An error occurred: {error}")
 
 
+def write_events():
+  """Retrieve and print events"""
+  creds = get_creds()
+
+  try:
+    service = build("calendar", "v3", credentials=creds)
+
+    event = {'summary':'testwrite', 'start':{
+        'dateTime': '2025-10-25T09:00:00+02:00',
+      },
+      'end': {
+        'dateTime': '2025-10-25T17:00:00+02:00',
+      }
+    }
+    event = service.events().insert(calendarId='2715fec557fa667ee550e3ae53b045a611a163c2d72b0d4d2b17aeebb896ac94@group.calendar.google.com', body=event).execute()
+    print ('Event created: %s' % (event.get('htmlLink')))
+
+ 
+  except HttpError as error:
+    print(f"An error occurred: {error}")
+
+
+
+
 if __name__ == "__main__":
-  retrieve_events()
+  # retrieve_events()
+  write_events()
